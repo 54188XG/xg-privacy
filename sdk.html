@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XG智能剪辑 第三方SDK与权限清单</title>
+<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:900px;margin:0 auto;padding:26px 18px;line-height:1.85}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #ddd;padding:7px;text-align:left;vertical-align:top}th{background:#f5f5fa}.meta{color:#777;font-size:13px}</style>
+</head><body>
+<h1>第三方 SDK 与权限清单</h1>
+<p class="meta">更新日期：2026年11月27日｜适用于 v1.2.0 及以上版本</p>
+<h2>一、第三方 SDK / 开源组件</h2>
+<table>
+<tr><th>名称</th><th>提供方</th><th>用途</th><th>收集的信息</th><th>说明</th></tr>
+<tr><td>ffmpeg_kit_flutter_new（FFmpegKit）</td><td>开源（LGPL）</td><td>本地视频解码/编码/滤镜渲染</td><td>无</td><td>纯本地运行</td></tr>
+<tr><td>sherpa_onnx</td><td>开源（Apache-2.0）</td><td>端侧语音识别（可选字幕）</td><td>无</td><td>模型下载后本地运行</td></tr>
+<tr><td>file_picker</td><td>开源（MIT）</td><td>调起系统文件/照片选择器</td><td>无</td><td>由系统界面选择文件</td></tr>
+<tr><td>video_player</td><td>Flutter 官方</td><td>本地成片/预览播放</td><td>无</td><td>—</td></tr>
+<tr><td>gal</td><td>开源（MIT）</td><td>保存成片到系统相册</td><td>无</td><td>需相册写入权限（≤Android 9）</td></tr>
+<tr><td>path_provider / shared_preferences</td><td>Flutter 官方</td><td>本地路径与设置存储</td><td>无</td><td>数据仅存本机</td></tr>
+<tr><td>flutter_secure_storage</td><td>开源（BSD）</td><td>Android Keystore 加密存储 API Key</td><td>无</td><td>仅本机</td></tr>
+<tr><td>dio</td><td>开源（MIT）</td><td>网络请求（可选的智谱接口/模型下载）</td><td>无</td><td>仅在你启用可选功能时联网</td></tr>
+<tr><td>image / crypto</td><td>开源</td><td>本地图片解码 / SHA-256 校验</td><td>无</td><td>纯本地</td></tr>
+<tr><td>智谱开放平台 API（可选）</td><td>北京智谱华章科技有限公司</td><td>AI 画面语义打标（用户填写 Key 后启用）</td><td>抽帧画面图片、API Key</td><td>受智谱隐私政策约束；可关闭</td></tr>
+</table>
+<p>本应用<strong>不集成</strong>：广告 SDK、统计分析 SDK、推送 SDK、崩溃收集 SDK、社交分享 SDK。</p>
+<h2>二、权限清单</h2>
+<table>
+<tr><th>权限</th><th>用途</th><th>是否可拒绝</th></tr>
+<tr><td>android.permission.INTERNET</td><td>可选 AI 语义打标、模型下载</td><td>可（拒网仍可离线使用全部核心功能）</td></tr>
+<tr><td>android.permission.WRITE_EXTERNAL_STORAGE（maxSdkVersion=29）</td><td>Android 9 及以下保存成片到相册</td><td>可（拒绝则无法自动存相册，可手动另存）</td></tr>
+</table>
+<h2>三、个人信息收集总览</h2>
+<p>除用户主动选择的媒体文件（本地处理）与可选 API Key（加密本地存储）外，本应用不收集其他个人信息；不采集设备标识、位置、通讯录、剪贴板（仅写入）、应用列表。</p>
+</body></html>
